@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>时间王国大冒险 - 小学二年级数学互动教学软件</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary: #6C5CE7;
+            --primary-hover: #5A4AD1;
+            --secondary: #FD79A8;
+            --accent-yellow: #FFE156;
+            --accent-green: #00B894;
+            --accent-blue: #0984E3;
+            --accent-red: #FF7675;
+            --bg-gradient: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 40%, #FAE8FF 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #2D3436;
+            --radius-main: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50px;
+            animation: floatCloud 28s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            box-shadow: 0 6px 20px rgba(180, 200, 230, 0.35);
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+        }
+        .cloud1 { width: 140px; height: 46px; top: 8%; left: -180px; animation-duration: 32s; }
+        .cloud1::before { width: 55px; height: 55px; top: -22px; left: 22px; }
+        .cloud1::after { width: 45px; height: 45px; top: -18px; right: 22px; }
+
+        .cloud2 { width: 200px; height: 65px; top: 38%; left: -220px; animation-duration: 40s; animation-delay: 6s; }
+        .cloud2::before { width: 80px; height: 80px; top: -35px; left: 35px; }
+        .cloud2::after { width: 68px; height: 68px; top: -25px; right: 35px; }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 350px)); }
+        }
+
+        .top-mode-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #E2E8F0;
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .mode-tab-btn {
+            padding: 12px 28px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-bottom: 4px solid transparent;
+            transition: all 0.25s ease;
+            color: #64748B;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mode-tab-btn:hover {
+            color: var(--primary);
+            background: rgba(108, 92, 231, 0.05);
+        }
+        .mode-tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(108, 92, 231, 0.08);
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            position: relative;
+            z-index: 50;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .user-info-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.15);
+            border: 2px solid #E2E8F0;
+        }
+
+        .icon-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn:hover {
+            transform: scale(1.1) rotate(6deg);
+            background: var(--accent-yellow);
+            border-color: #F9CA24;
+        }
+
+        .container-custom {
+            max-width: 1120px;
+            margin: 20px auto 40px auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .view-panel {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-main);
+            padding: 32px;
+            box-shadow: 0 12px 35px rgba(100, 120, 160, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .view-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-main {
+            background: linear-gradient(180deg, #FF7675 0%, #D63031 100%);
+            color: white;
+            border: 3px solid #FFF;
+            padding: 12px 26px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #B22222, 0 10px 18px rgba(0,0,0,0.18);
+            transition: all 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.25);
+        }
+        .btn-main:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #B22222, 0 5px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #55E6C1 0%, #1ABC9C 100%);
+            box-shadow: 0 6px 0 #16A085, 0 10px 18px rgba(0,0,0,0.18);
+        }
+        .btn-green:active { box-shadow: 0 2px 0 #16A085; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #A29BFE 0%, #6C5CE7 100%);
+            box-shadow: 0 6px 0 #4834D4, 0 10px 18px rgba(0,0,0,0.18);
+        }
+        .btn-purple:active { box-shadow: 0 2px 0 #4834D4; }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #FFE156 0%, #F9CA24 100%);
+            color: #2D3436;
+            text-shadow: none;
+            box-shadow: 0 6px 0 #F0932B, 0 10px 18px rgba(0,0,0,0.18);
+        }
+        .btn-yellow:active { box-shadow: 0 2px 0 #F0932B; }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .home-card {
+            background: white;
+            border-radius: 22px;
+            padding: 26px 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+            border: 4px solid #F1F2F6;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .home-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.22);
+        }
+        .home-card .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            display: block;
+            transition: transform 0.3s;
+        }
+        .home-card:hover .card-icon { transform: scale(1.15) rotate(-5deg); }
+        .home-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+
+        .clock-container {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            position: relative;
+            touch-action: none;
+        }
+        .clock-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 18px rgba(0,0,0,0.15));
+        }
+
+        .tick-clickable {
+            cursor: pointer;
+            transition: stroke 0.2s, stroke-width 0.2s;
+        }
+        .tick-clickable:hover {
+            stroke: #FD79A8 !important;
+            stroke-width: 6px !important;
+        }
+
+        .number-clickable {
+            cursor: pointer;
+            transition: fill 0.2s, font-size 0.2s;
+        }
+        .number-clickable:hover {
+            fill: #6C5CE7 !important;
+            font-weight: 900;
+        }
+
+        .hand-interactive {
+            cursor: grab;
+            transition: filter 0.2s;
+        }
+        .hand-interactive:active {
+            cursor: grabbing;
+            filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.8));
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 28px;
+            max-width: 500px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            animation: bounceIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .input-group { margin: 18px 0; text-align: left; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; color: #636E72; }
+        .input-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 3px solid #DFE6E9;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .input-control:focus { border-color: var(--primary); }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFEAA7;
+            padding: 16px 24px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(255, 234, 167, 0.5);
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 22px;
+            width: 100%;
+            max-width: 620px;
+        }
+        .option-card {
+            padding: 18px;
+            border-radius: 20px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-card.opt-color-0 {
+            background: linear-gradient(135deg, #FF6B6B 0%, #EE5253 100%);
+            color: white; border: 3px solid #FF3838;
+            box-shadow: 0 6px 0 #C23616, 0 8px 15px rgba(238, 82, 83, 0.3);
+        }
+        .option-card.opt-color-1 {
+            background: linear-gradient(135deg, #48DBFB 0%, #0ABDE3 100%);
+            color: white; border: 3px solid #00A8FF;
+            box-shadow: 0 6px 0 #0097E6, 0 8px 15px rgba(10, 189, 227, 0.3);
+        }
+        .option-card.opt-color-2 {
+            background: linear-gradient(135deg, #FECB2E 0%, #FF9F1A 100%);
+            color: #2D3436; border: 3px solid #E1B12C;
+            box-shadow: 0 6px 0 #D63031, 0 8px 15px rgba(255, 159, 26, 0.3);
+        }
+        .option-card.opt-color-3 {
+            background: linear-gradient(135deg, #1DD1A1 0%, #10AC84 100%);
+            color: white; border: 3px solid #10AC84;
+            box-shadow: 0 6px 0 #019267, 0 8px 15px rgba(16, 172, 132, 0.3);
+        }
+        .option-card:hover { transform: translateY(-4px) scale(1.02); filter: brightness(1.06); }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+        .badge-item {
+            background: white;
+            padding: 22px 16px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border: 3px dashed #DFE6E9;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .badge-item.unlocked {
+            border-style: solid;
+            border-color: var(--accent-yellow);
+            background: #FFFDF0;
+            box-shadow: 0 8px 20px rgba(255, 225, 86, 0.3);
+        }
+        .badge-icon {
+            font-size: 3.6rem;
+            filter: grayscale(100%);
+            opacity: 0.35;
+            transition: all 0.3s;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .badge-item.unlocked .badge-icon { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        #fxCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .table-container { overflow-x: auto; margin-top: 16px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #DFE6E9; }
+        th { background: var(--primary); color: white; font-weight: 700; }
+
+        .btn-delete-student {
+            background: #FF7675;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-delete-student:hover { background: #D63031; transform: scale(1.05); }
+
+        .certificate-box {
+            border: 10px double #F9CA24;
+            background: #FFFDF0;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .certificate-box h1 { font-size: 2.6rem; color: #D63031; margin-bottom: 16px; font-weight: 900; }
+
+        #toastModal {
+            position: fixed;
+            bottom: 32px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(45, 52, 54, 0.92);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            z-index: 200;
+            display: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .portal-choice-card {
+            background: white;
+            border: 4px solid #E2E8F0;
+            border-radius: 24px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .portal-choice-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(108, 92, 231, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            .option-grid { grid-template-columns: 1fr; }
+            .home-grid { grid-template-columns: 1fr; }
+            .btn-main { width: 100%; font-size: 1rem; }
+            .clock-container { width: 270px; height: 270px; }
+            .mode-tab-btn { padding: 10px 14px; font-size: 0.92rem; }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printableCertificate, #printableCertificate * { visibility: visible; }
+            #printableCertificate { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <canvas id="fxCanvas"></canvas>
+
+    <div id="toastModal"></div>
+
+    <!-- 1. 顶部双入口 Tab 切换 -->
+    <nav class="top-mode-nav flex justify-center items-center">
+        <button id="topTabStudent" class="mode-tab-btn active" onclick="switchToPortal('student')">
+            <span>👨‍🎓</span> 学生端 (Student Portal)
+        </button>
+        <button id="topTabTeacher" class="mode-tab-btn" onclick="switchToPortal('teacher')">
+            <span>👨‍🏫</span> 教师端 (Teacher Portal)
+        </button>
+    </nav>
+
+    <!-- 2. 学生端状态栏 -->
+    <header class="app-header" id="studentAppHeader">
+        <div class="user-info-badge">
+            <span style="font-size:1.3rem">👑</span>
+            <span id="headerStudentInfo">未登录</span>
+        </div>
+        <div class="header-controls flex gap-3">
+            <button class="icon-btn" onclick="toggleAudio()" id="btnAudioToggle" title="音效开关">🔊</button>
+            <button class="icon-btn" onclick="showView('homeView')" title="返回首页">🏠</button>
+            <button class="icon-btn" onclick="openRoleSelectModal()" title="切换身份">🔄</button>
+        </div>
+    </header>
+
+    <div class="container-custom">
+        <!-- ================= 视图 1：学生端首页 ================= -->
+        <section id="homeView" class="view-panel active">
+            <div class="text-center mb-6">
+                <h1 class="text-4xl md:text-5xl font-black text-indigo-600 drop-shadow-md tracking-wide">
+                    ⏰ 时间王国大冒险
+                </h1>
+                <p class="text-base md:text-lg text-gray-600 mt-2 font-medium">
+                    帮助时间精灵修复坏掉的时钟，成为“时间大师”吧！
+                </p>
+            </div>
+
+            <div class="home-grid">
+                <div class="home-card" onclick="showView('learnView')">
+                    <span class="card-icon">📖</span>
+                    <h3>互动学习</h3>
+                    <p class="text-gray-500 text-xs mt-1">认识钟面刻度与时间表达</p>
+                </div>
+                <div class="home-card" onclick="showView('gameSelectView')">
+                    <span class="card-icon">🎮</span>
+                    <h3>趣味游戏</h3>
+                    <p class="text-gray-500 text-xs mt-1">4种超好玩的时钟练习关卡</p>
+                </div>
+                <div class="home-card" onclick="showView('challengeView')">
+                    <span class="card-icon">🏆</span>
+                    <h3>挑战模式</h3>
+                    <p class="text-gray-500 text-xs mt-1">三种难度 争夺时间大师勋章</p>
+                </div>
+                <div class="home-card" onclick="showView('reportView')">
+                    <span class="card-icon">📊</span>
+                    <h3>我的成绩</h3>
+                    <p class="text-gray-500 text-xs mt-1">查看各游戏及挑战赛详细数据</p>
+                </div>
+                <div class="home-card" onclick="showView('badgeView')">
+                    <span class="card-icon">🎖</span>
+                    <h3>我的奖章</h3>
+                    <p class="text-gray-500 text-xs mt-1">累计答对100题 解锁五大奖章</p>
+                </div>
+                <div class="home-card" onclick="showCertificateView()">
+                    <span class="card-icon">📜</span>
+                    <h3>我的证书</h3>
+                    <p class="text-gray-500 text-xs mt-1">正确率达标生成荣誉喜报</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 视图 2：互动学习课堂 ================= -->
+        <section id="learnView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-5">📖 互动学习课堂</h2>
+            
+            <div class="flex justify-center gap-3 mb-6 flex-wrap">
+                <button class="btn-main btn-purple" onclick="switchLesson(1)">第一课：认识钟面刻度</button>
+                <button class="btn-main btn-green" onclick="switchLesson(2)">第二课：自由拨动指针</button>
+                <button class="btn-main btn-yellow" onclick="switchLesson(3)">第三课：规范表述准则</button>
+            </div>
+
+            <!-- 第一课：认识钟面 -->
+            <div id="lesson1" class="lesson-content">
+                <div class="text-center mb-4">
+                    <h3 class="font-bold text-gray-700 text-base">👉 点击钟面上的数字或刻度，读取对应分钟数：</h3>
+                </div>
+                <div class="flex flex-col items-center gap-4">
+                    <div id="clockLesson1" class="clock-container"></div>
+                    <div id="lesson1Speech" class="bg-blue-50 p-3 px-6 rounded-2xl border-2 border-blue-400 text-lg font-bold text-blue-600 text-center shadow-sm">
+                        💬 点击钟面上的刻度或数字学习分钟数！
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 w-full max-w-2xl mt-2">
+                        <button class="btn-main btn-yellow text-xs py-2 px-3" onclick="selectLesson1Scale(5, 1)">⏱ 1（5分）</button>
+                        <button class="btn-main btn-green text-xs py-2 px-3" onclick="selectLesson1Scale(10, 2)">⏱ 2（10分）</button>
+                        <button class="btn-main btn-purple text-xs py-2 px-3" onclick="selectLesson1Scale(15, 3)">⏱ 3（15分/1刻）</button>
+                        <button class="btn-main text-xs py-2 px-3" onclick="selectLesson1Scale(20, 4)">⏱ 4（20分）</button>
+                        <button class="btn-main btn-yellow text-xs py-2 px-3" onclick="selectLesson1Scale(25, 5)">⏱ 5（25分）</button>
+                        <button class="btn-main btn-green text-xs py-2 px-3" onclick="selectLesson1Scale(30, 6)">⏱ 6（30分/半）</button>
+                        <button class="btn-main btn-purple text-xs py-2 px-3" onclick="selectLesson1Scale(35, 7)">⏱ 7（35分）</button>
+                        <button class="btn-main text-xs py-2 px-3" onclick="selectLesson1Scale(40, 8)">⏱ 8（40分）</button>
+                        <button class="btn-main btn-yellow text-xs py-2 px-3" onclick="selectLesson1Scale(45, 9)">⏱ 9（45分/3刻）</button>
+                        <button class="btn-main btn-green text-xs py-2 px-3" onclick="selectLesson1Scale(50, 10)">⏱ 10（50分）</button>
+                        <button class="btn-main btn-purple text-xs py-2 px-3" onclick="selectLesson1Scale(55, 11)">⏱ 11（55分）</button>
+                        <button class="btn-main text-xs py-2 px-3" onclick="selectLesson1Scale(0, 12)">⏱ 12（60分/整）</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二课：自由拨动指针 -->
+            <div id="lesson2" class="lesson-content" style="display:none;">
+                <div class="text-center mb-3">
+                    <h3 class="font-bold text-gray-700 text-base">🖐️ 按住【红色分针】或【黑色时针】自由转动：</h3>
+                    <p class="text-xs text-rose-500 font-bold mt-1">📌 表达提醒：分钟不足10分时不用读“零”（如：3:07 表述为 3时7分）；2:00 表述为 2时（朗读读作“二时”）。</p>
+                </div>
+                <div class="flex flex-col items-center gap-4">
+                    <div id="clockLesson2" class="clock-container"></div>
+                    <div class="bg-white p-4 px-8 rounded-2xl border-3 border-indigo-500 text-center shadow-md">
+                        <div class="text-2xl font-black text-indigo-600" id="lesson2Digital">2:30</div>
+                        <div class="text-xl text-emerald-600 mt-1 font-bold" id="lesson2Text">2时30分</div>
+                    </div>
+                    <button class="btn-main btn-yellow" onclick="speakCurrentLessonTime()">🔊 语音朗读当前时刻</button>
+                </div>
+            </div>
+
+            <!-- 第三课：规范表述准则 -->
+            <div id="lesson3" class="lesson-content" style="display:none;">
+                <div class="bg-indigo-50 p-4 rounded-2xl border-2 border-indigo-300 mb-5 text-center">
+                    <h4 class="text-indigo-800 font-black text-lg mb-1">💡 小学二年级数学《认识时间》规范准则</h4>
+                    <p class="text-sm text-gray-700 leading-relaxed font-bold">
+                        📌 <b>文字表达</b>：使用“<b>2时</b>”、“<b>3时7分</b>”等格式（分钟不足10不用“零”，如 3:07 为 <b>3时7分</b>；整时 2:00 为 <b>2时</b>，朗读读作“二时”）；<br>
+                        📌 <b>电子表形式</b>：使用“<b>2:00</b>”、“<b>3:07</b>”等格式（用冒号分隔，分钟不足10前面补0，如 3:07）。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                    <div class="bg-amber-50 p-5 rounded-2xl border-2 border-amber-300">
+                        <h4 class="text-red-500 font-bold text-lg mb-2">📝 电子表形式 ➔ 文字表达</h4>
+                        <p class="text-sm leading-loose font-medium">
+                            <b>2:00</b> ➔ <b>2时</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('2:00，2时')">🔊</button><br>
+                            <b>3:07</b> ➔ <b>3时7分</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('3:07，3时7分')">🔊</button><br>
+                            <b>2:15</b> ➔ <b>2时15分</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('2:15，2时15分')">🔊</button><br>
+                            <b>2:30</b> ➔ <b>2时30分</b> (2时半) <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('2:30，2时30分')">🔊</button>
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 p-5 rounded-2xl border-2 border-blue-300">
+                        <h4 class="text-blue-600 font-bold text-lg mb-2">🔢 文字表达 ➔ 电子表形式</h4>
+                        <p class="text-sm leading-loose font-medium">
+                            <b>2时</b> ➔ <b>2:00</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('2时，2:00')">🔊</button><br>
+                            <b>3时7分</b> ➔ <b>3:07</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('3时7分，3:07')">🔊</button><br>
+                            <b>5时5分</b> ➔ <b>5:05</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('5时5分，5:05')">🔊</button><br>
+                            <b>10时45分</b> ➔ <b>10:45</b> <button class="icon-btn w-7 h-7 text-xs inline-flex" onclick="speakText('10时45分，10:45')">🔊</button>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-dashed border-indigo-400 rounded-2xl p-5 text-center">
+                    <h3 class="text-indigo-600 font-bold text-base mb-3">✨ 自由转换与表达测试工具</h3>
+                    <div class="flex justify-center items-center gap-3 flex-wrap mb-3">
+                        <label class="font-bold text-sm">时 (1-12): 
+                            <input type="number" id="customHourInput" min="1" max="12" value="3" class="input-control w-20 text-center p-1.5 inline-block ml-1" oninput="convertCustomTime()">
+                        </label>
+                        <label class="font-bold text-sm">分 (0-59): 
+                            <input type="number" id="customMinInput" min="0" max="59" value="7" class="input-control w-20 text-center p-1.5 inline-block ml-1" oninput="convertCustomTime()">
+                        </label>
+                    </div>
+
+                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-300 inline-block min-w-[260px] mb-3">
+                        <div class="text-2xl font-black text-indigo-600" id="customDigitalDisplay">3:07</div>
+                        <div class="text-lg font-bold text-red-500 mt-1" id="customTextDisplay">3时7分</div>
+                    </div>
+                    <div>
+                        <button class="btn-main btn-yellow text-sm" onclick="speakCustomTime()">🔊 朗读时刻表述</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-6">
+                <button class="btn-main btn-green" onclick="showView('homeView')">完成学习，返回首页</button>
+            </div>
+        </section>
+
+        <!-- ================= 视图 3：游戏选择 ================= -->
+        <section id="gameSelectView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-6">🎮 趣味时间游戏</h2>
+            <div class="home-grid">
+                <div class="home-card" onclick="startGame(1)">
+                    <span class="card-icon">🧩</span>
+                    <h3>游戏 1：时间配对</h3>
+                    <p class="text-gray-500 text-xs mt-1">识别钟面并选择正确的时刻</p>
+                </div>
+                <div class="home-card" onclick="startGame(2)">
+                    <span class="card-icon">🕒</span>
+                    <h3>游戏 2：我来拨时钟</h3>
+                    <p class="text-gray-500 text-xs mt-1">转动时针与分针拨到目标时刻</p>
+                </div>
+                <div class="home-card" onclick="startGame(3)">
+                    <span class="card-icon">⚡</span>
+                    <h3>游戏 3：谁最快 (60s)</h3>
+                    <p class="text-gray-500 text-xs mt-1">争分夺秒，快速辨识时刻</p>
+                </div>
+                <div class="home-card" onclick="startGame(4)">
+                    <span class="card-icon">🔀</span>
+                    <h3>游戏 4：转换大师</h3>
+                    <p class="text-gray-500 text-xs mt-1">快速进行不同形式的表达转换</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 视图 4：游戏执行界面 ================= -->
+        <section id="gamePlayView" class="view-panel">
+            <div class="game-header">
+                <span id="gameTitle">游戏模式</span>
+                <span>得分: <span id="gameScore" class="text-red-500 font-black">0</span></span>
+                <span>进度: <span id="gameProgress">1/10</span></span>
+                <span id="gameTimerContainer" style="display:none;">⏳ <span id="gameTimer">60</span>s</span>
+            </div>
+
+            <div id="gameBody" class="min-h-[300px] flex flex-col items-center justify-center">
+                <!-- 动态渲染游戏内容 -->
+            </div>
+
+            <div class="text-center mt-6">
+                <button class="btn-main btn-purple" onclick="exitGame()">中途退出</button>
+            </div>
+        </section>
+
+        <!-- ================= 视图 5：挑战赛选择 ================= -->
+        <section id="challengeView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-2">🏆 时间大师挑战赛</h2>
+            <p class="text-center text-gray-500 mb-6 text-sm">每关包含 15 道精选综合题，挑战你的敏捷反应！</p>
+
+            <div class="flex justify-center gap-5 flex-wrap">
+                <div class="home-card w-56" onclick="startChallenge('easy')">
+                    <span class="card-icon">⭐</span>
+                    <h3>简单难度</h3>
+                    <p class="text-gray-500 text-xs mt-1">整时与半时判断</p>
+                </div>
+                <div class="home-card w-56" onclick="startChallenge('medium')">
+                    <span class="card-icon">⭐⭐</span>
+                    <h3>普通难度</h3>
+                    <p class="text-gray-500 text-xs mt-1">5分钟间隔时刻辨别</p>
+                </div>
+                <div class="home-card w-56" onclick="startChallenge('hard')">
+                    <span class="card-icon">⭐⭐⭐</span>
+                    <h3>困难难度</h3>
+                    <p class="text-gray-500 text-xs mt-1">精准分钟与时刻综合转换</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 视图 6：个人成绩报告 ================= -->
+        <section id="reportView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-6">📊 个人学习成绩单</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-indigo-600 font-bold text-lg mb-3">📈 总体做题统计</h3>
+                    <p class="mb-2 font-medium text-sm">学生姓名: <b id="rptName">-</b></p>
+                    <p class="mb-2 font-medium text-sm">所属班级: <b id="rptClass">-</b></p>
+                    <p class="mb-2 font-medium text-sm">总练习次数: <b id="rptCount">0</b> 次</p>
+                    <p class="mb-2 font-medium text-sm">正确题数: <b id="rptCorrect" class="text-green-600">0</b></p>
+                    <p class="mb-2 font-medium text-sm">错误题数: <b id="rptWrong" class="text-red-500">0</b></p>
+                    <p class="mb-2 font-medium text-sm">平均正确率: <b id="rptAccuracy" class="text-indigo-600 text-lg">0%</b></p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <h3 class="text-indigo-600 font-bold text-lg mb-2">🍰 正确率比例图</h3>
+                    <canvas id="pieChartCanvas" width="180" height="180" class="mx-auto"></canvas>
+                </div>
+            </div>
+
+            <!-- 明细表 -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-indigo-600 font-bold text-lg mb-4">🎯 各游戏与挑战模式成绩明细</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>模块名称</th>
+                                <th>练习次数</th>
+                                <th>最高得分</th>
+                                <th>答对题数</th>
+                                <th>答错题数</th>
+                                <th>模式正确率</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailedReportTableBody">
+                            <!-- 动态填充 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-6">
+                <button class="btn-main btn-green" onclick="showView('homeView')">返回首页</button>
+            </div>
+        </section>
+
+        <!-- ================= 视图 7：勋章墙 ================= -->
+        <section id="badgeView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-2">🎖 我的奖章与荣誉</h2>
+            <p class="text-center text-gray-500 text-sm mb-4">累计答对题目解锁荣誉奖章（目标 100 道）：</p>
+
+            <div class="max-w-xl mx-auto bg-amber-50 p-4 rounded-2xl border-2 border-amber-300 mb-6">
+                <div class="flex justify-between font-bold text-sm text-amber-900 mb-1">
+                    <span>做题进度：</span>
+                    <span id="badgeProgressText">0 / 100 道</span>
+                </div>
+                <div class="w-full bg-amber-200 h-4 rounded-full overflow-hidden">
+                    <div id="badgeProgressBar" class="bg-gradient-to-r from-amber-400 to-yellow-500 h-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="badge-grid" id="badgeContainer">
+                <!-- 动态生成勋章 -->
+            </div>
+            <div class="text-center mt-6">
+                <button class="btn-main btn-purple" onclick="showView('homeView')">返回首页</button>
+            </div>
+        </section>
+
+        <!-- ================= 视图 8：荣誉证书 ================= -->
+        <section id="certView" class="view-panel">
+            <h2 class="text-2xl font-bold text-center text-indigo-600 mb-3">📜 时间大师荣誉证书</h2>
+            <div id="printableCertificate">
+                <div class="certificate-box">
+                    <h1>🎓 荣誉证书 🎓</h1>
+                    <p class="text-lg leading-relaxed">
+                        恭喜 <u id="certStudentName" class="text-indigo-600 font-black">未登录</u> 同学（<span id="certStudentClass">-</span>）：<br>
+                        在小学二年级数学《时间与时刻》模块的学习与练习中，<br>
+                        表现优异，认读规范，通过全部测验！<br>
+                        特发此证，授予<b>“时间大师”</b>荣誉称号！
+                    </p>
+                    <div class="flex justify-between mt-10 px-6 text-sm font-bold">
+                        <div>发证日期：<span id="certDate">2026-08-01</span></div>
+                        <div>指导单位：<u>时间王国教学委员会</u></div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 flex justify-center gap-4">
+                <button class="btn-main btn-yellow" onclick="window.print()">🖨 打印证书 / 保存PDF</button>
+                <button class="btn-main btn-purple" onclick="showView('homeView')">返回首页</button>
+            </div>
+        </section>
+
+        <!-- ================= 视图 9：教师端 Portal ================= -->
+        <section id="teacherPortalView" class="view-panel">
+            <div class="flex justify-between items-start pb-4 border-b border-gray-200">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-indigo-700 flex items-center gap-2">
+                        <span>👩‍🏫</span> 教师门户与成绩分析中心 <span class="text-indigo-500 font-bold text-lg md:text-xl">(Teacher Analytics Center)</span>
+                    </h2>
+                    <p class="text-gray-500 text-xs sm:text-sm mt-1 font-medium">
+                        全班学习大数据、多维度筛选、易错诊断与做题明细管理
+                    </p>
+                </div>
+            </div>
+
+            <!-- 控制与多维筛选工具栏 -->
+            <div class="bg-white rounded-2xl p-4 mt-4 shadow-sm border border-gray-200 flex flex-wrap items-end justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+                    <!-- 班级筛选 -->
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">🏫 班级筛选 (Class):</label>
+                        <select id="teacherClassFilter" onchange="applyTeacherFilters()" class="bg-slate-50 border border-gray-300 font-bold text-gray-700 rounded-xl px-3 py-2 outline-none cursor-pointer">
+                            <option value="ALL" selected>全部班级 (All)</option>
+                        </select>
+                    </div>
+
+                    <!-- 模块/主题 筛选 -->
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">🧩 模块/主题 (Module/Topic):</label>
+                        <select id="teacherModuleFilter" onchange="applyTeacherFilters()" class="bg-slate-50 border border-gray-300 font-bold text-gray-700 rounded-xl px-3 py-2 outline-none cursor-pointer">
+                            <option value="ALL" selected>全部模块 (All Modules)</option>
+                            <option value="game1">🧩 游戏1：时间配对</option>
+                            <option value="game2">🕒 游戏2：我来拨时钟</option>
+                            <option value="game3">⚡ 游戏3：谁最快 (60s)</option>
+                            <option value="game4">🔀 游戏4：转换大师</option>
+                            <option value="easy">🏆 简单难度挑战赛</option>
+                            <option value="medium">🏆 普通难度挑战赛</option>
+                            <option value="hard">🏆 困难难度挑战赛</option>
+                        </select>
+                    </div>
+
+                    <!-- 时间范围 筛选 -->
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">📅 时间范围 (Time Range):</label>
+                        <select id="teacherTimeRangeFilter" onchange="applyTeacherFilters()" class="bg-slate-50 border border-gray-300 font-bold text-gray-700 rounded-xl px-3 py-2 outline-none cursor-pointer">
+                            <option value="ALL" selected>全部时间 (All Time)</option>
+                            <option value="TODAY">📅 今天 (Today)</option>
+                            <option value="WEEK">📅 近 7 天 (Last 7 Days)</option>
+                            <option value="MONTH">📅 近 30 天 (Last 30 Days)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="exportDataCSV()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-full shadow-md flex items-center gap-1 transition-all">
+                        💾 导出 Excel/CSV
+                    </button>
+                    <button onclick="openResetConfirmModal()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-full shadow-md flex items-center gap-1 transition-all">
+                        🗑️ 清空成绩库 (重置数据)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 教师 Portal 标签 -->
+            <div class="flex items-center gap-3 mt-5 border-b border-gray-200 pb-2 flex-wrap">
+                <button id="tabBtnWholeClass" onclick="switchTeacherPortalTab('wholeClass')" class="tab-btn font-bold text-sm px-5 py-2.5 rounded-full transition-all bg-indigo-600 text-white shadow-md flex items-center gap-1.5">
+                    📊 全班分析大盘 (Whole Class)
+                </button>
+                <button id="tabBtnStudentAnalytics" onclick="switchTeacherPortalTab('studentAnalytics')" class="tab-btn font-bold text-sm px-5 py-2.5 rounded-full transition-all bg-slate-200 text-slate-700 flex items-center gap-1.5">
+                    📊 学生个人诊断 (Student Analytics)
+                </button>
+                <button id="tabBtnGradebook" onclick="switchTeacherPortalTab('gradebook')" class="tab-btn font-bold text-sm px-5 py-2.5 rounded-full transition-all bg-slate-200 text-slate-700 flex items-center gap-1.5">
+                    📋 班级成绩明细表 (Gradebook)
+                </button>
+            </div>
+
+            <!-- 标签页 1：全班分析大盘 -->
+            <div id="teacherTabWholeClass" class="teacher-tab-content mt-5">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+                    <div class="bg-white p-4 rounded-2xl border border-indigo-100 shadow-sm text-center">
+                        <div class="text-xs md:text-sm text-gray-500 font-bold">全班平均正确率</div>
+                        <div id="kpiAvgAccuracy" class="text-3xl md:text-4xl font-black text-indigo-600 mt-2">0%</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-indigo-100 shadow-sm text-center">
+                        <div class="text-xs md:text-sm text-gray-500 font-bold">总练习人次 (刷题数)</div>
+                        <div id="kpiTotalRuns" class="text-3xl md:text-4xl font-black text-emerald-600 mt-2">0</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-indigo-100 shadow-sm text-center">
+                        <div class="text-xs md:text-sm text-gray-500 font-bold">优秀率 (≥80%)</div>
+                        <div id="kpiExcellenceRate" class="text-3xl md:text-4xl font-black text-amber-500 mt-2">0%</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-indigo-100 shadow-sm text-center">
+                        <div class="text-xs md:text-sm text-gray-500 font-bold">待预警辅导人数</div>
+                        <div id="kpiWarningCount" class="text-3xl md:text-4xl font-black text-rose-500 mt-2">0</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 text-center">
+                        <h3 class="text-indigo-700 font-bold text-base mb-3 flex items-center justify-center gap-2">
+                            <span>📊</span> 当前模块知识掌握度柱状图 (Topic Mastery)
+                        </h3>
+                        <canvas id="classTopicChart" width="380" height="220" class="mx-auto max-w-full"></canvas>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-indigo-700 font-bold text-base mb-3 flex items-center gap-2">
+                            <span>⚠️</span> 易错薄弱点与预警提示 (Warning Alerts)
+                        </h3>
+                        <div id="teacherWarningList" class="space-y-2 mt-4">
+                            <!-- 动态填充 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签页 2：学生个人诊断 -->
+            <div id="teacherTabStudentAnalytics" class="teacher-tab-content mt-5" style="display:none;">
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-5">
+                    <div class="flex items-center gap-3 mb-4 flex-wrap bg-indigo-50 p-3.5 rounded-xl border border-indigo-100">
+                        <label class="font-bold text-indigo-900 text-sm flex items-center gap-2">
+                            <span>👤</span> 选择学生查看个人全维度诊断报告：
+                        </label>
+                        <select id="studentSelectForAnalytics" onchange="renderStudentIndividualDiagnosis()" class="bg-white border-2 border-indigo-300 font-bold text-indigo-700 rounded-xl px-4 py-2 outline-none text-sm shadow-sm hover:border-indigo-500 transition-all cursor-pointer">
+                            <!-- 动态加载 -->
+                        </select>
+                    </div>
+                    <div id="studentAnalyticsDetail">
+                        <!-- 动态诊断卡片格式展示每个游戏挑战成绩与教学建议 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签页 3：班级成绩明细表 (Gradebook) -->
+            <div id="teacherTabGradebook" class="teacher-tab-content mt-5" style="display:none;">
+                <div class="table-container bg-white rounded-2xl border border-gray-100 p-2 shadow-sm">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>班级</th>
+                                <th>筛选范围内练习</th>
+                                <th>答对题数</th>
+                                <th>答错题数</th>
+                                <th>正确率</th>
+                                <th>状态 (Status)</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- 动态渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 0. 初始身份选择（先选择学生端还是教师端） -->
+    <div id="roleSelectModal" class="modal-overlay">
+        <div class="modal-content max-w-lg">
+            <span class="text-6xl block mb-2">🏰</span>
+            <h2 class="text-3xl font-black text-indigo-600 mb-2">时间王国大冒险</h2>
+            <p class="text-gray-500 font-bold text-sm mb-6">请首先选择您的登录客户端入口：</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div class="portal-choice-card" onclick="selectRole('student')">
+                    <span class="text-5xl block mb-2">👨‍🎓</span>
+                    <h3 class="text-xl font-black text-indigo-600">学生端</h3>
+                    <p class="text-xs text-gray-500 mt-1 font-medium">输入名字班级开始学习与冒险</p>
+                </div>
+                <div class="portal-choice-card" onclick="selectRole('teacher')">
+                    <span class="text-5xl block mb-2">👨‍🏫</span>
+                    <h3 class="text-xl font-black text-purple-600">教师端</h3>
+                    <p class="text-xs text-gray-500 mt-1 font-medium">验证教师密码查看班级成绩库</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. 学生登录 -->
+    <div id="loginModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <span class="text-5xl block mb-2">👧👦</span>
+            <h2 class="text-2xl font-bold text-indigo-600">学生端 - 登 录</h2>
+            <p class="text-gray-500 text-xs mt-1">请输入你的姓名和班级开启作答：</p>
+            <div class="input-group">
+                <label for="studentNameInput">👧👦 学生姓名：</label>
+                <input type="text" id="studentNameInput" class="input-control" placeholder="请输入姓名">
+            </div>
+            <div class="input-group">
+                <label for="studentClassInput">🏫 班级：</label>
+                <input type="text" id="studentClassInput" class="input-control" placeholder="请输入班级，如：二(1)班">
+            </div>
+            <div class="flex gap-3 mt-2">
+                <button class="btn-main btn-green flex-1" onclick="saveStudentLogin()">开启冒险之旅 🚀</button>
+                <button class="btn-main btn-yellow" onclick="openRoleSelectModal()">重新选择端</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 教师验证 -->
+    <div id="teacherAuthModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <span class="text-5xl block mb-2">🔑</span>
+            <h2 class="text-2xl font-bold text-indigo-600">教师端 - 密码验证</h2>
+            <p class="text-gray-500 text-xs mt-1">请输入管理密码进入后台：</p>
+            <div class="input-group">
+                <input type="password" id="teacherPwdInput" class="input-control" placeholder="请输入密码">
+            </div>
+            <div class="flex gap-3 justify-center">
+                <button class="btn-main btn-purple" onclick="verifyTeacherPwd()">验证进入 🔓</button>
+                <button class="btn-main btn-yellow" onclick="openRoleSelectModal()">返回切换</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 删除单个学生确认 -->
+    <div id="deleteStudentConfirmModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content max-w-md p-6 text-center">
+            <div class="text-4xl mb-2">🗑️</div>
+            <h2 class="text-xl font-black text-rose-600 mb-2">确认删除记录？</h2>
+            <p class="text-gray-600 text-sm mb-5" id="deleteStudentModalText">
+                确认删除 <b id="delTargetName" class="text-indigo-600">--</b> 的测试记录吗？
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button class="btn-main font-bold py-2 px-5" style="background: linear-gradient(180deg, #FF6B6B 0%, #EE5253 100%);" onclick="confirmDeleteStudent()">确认删除</button>
+                <button class="btn-main btn-purple font-bold py-2 px-5" onclick="closeDeleteStudentModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 重置/清空成绩库确认 -->
+    <div id="resetConfirmModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content max-w-md p-6 text-center">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h2 class="text-xl font-black text-red-500 mb-2">清空全班成绩库？</h2>
+            <p class="text-gray-600 text-sm mb-5">此操作将清空成绩库所有作答记录，等待学生重新作答后展示新数据。</p>
+            <div class="flex gap-3 justify-center">
+                <button class="btn-main font-bold py-2 px-5" style="background: linear-gradient(180deg, #FF6B6B 0%, #EE5253 100%);" onclick="confirmResetAllData()">确认清空</button>
+                <button class="btn-main btn-purple font-bold py-2 px-5" onclick="closeResetConfirmModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心逻辑 JavaScript 脚本 -->
+    <script>
+        let audioEnabled = true;
+        let isTeacherAuthenticated = false;
+        let pendingStudentToDeleteId = null;
+
+        let currentUser = {
+            id: Date.now(),
+            name: '',
+            class: '',
+            plays: 0,
+            correct: 0,
+            wrong: 0,
+            highScore: 0,
+            badges: [],
+            history: [],
+            gameStats: {
+                game1: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                game2: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                game3: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                game4: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+            }
+        };
+
+        let allStudentsData = [];
+
+        let currentGame = 1;
+        let gameScore = 0;
+        let gameCurrentStep = 1;
+        let totalSteps = 10;
+        let timerInterval = null;
+        let timeLeft = 60;
+        let currentModeType = 'game';
+        let currentChallengeLevel = 'easy';
+
+        let interactiveDraggedTime = { h: 2, m: 30 };
+
+        function formatDigitalTime(h, m) {
+            const mStr = m < 10 ? '0' + m : m;
+            return `${h}:${mStr}`;
+        }
+
+        function formatReadoutTime(h, m) {
+            if (m === 0) {
+                return `${h}时`;
+            }
+            return `${h}时${m}分`;
+        }
+
+        window.onload = function() {
+            loadStorageData();
+            initConfettiCanvas();
+        };
+
+        function getMockStudentsData() {
+            return [
+                {
+                    id: 101,
+                    name: '张小明',
+                    class: '二(1)班',
+                    plays: 5, correct: 27, wrong: 3, highScore: 90, badges: ['badge_1', 'badge_10'], history: [],
+                    gameStats: {
+                        game1: { plays: 2, correct: 18, wrong: 2, highScore: 90 },
+                        game2: { plays: 1, correct: 9, wrong: 1, highScore: 90 },
+                        game3: { plays: 1, correct: 0, wrong: 0, highScore: 0 },
+                        game4: { plays: 1, correct: 0, wrong: 0, highScore: 0 },
+                        easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+                    }
+                },
+                {
+                    id: 102,
+                    name: '李小红',
+                    class: '二(1)班',
+                    plays: 3, correct: 15, wrong: 8, highScore: 70, badges: ['badge_1', 'badge_10'], history: [],
+                    gameStats: {
+                        game1: { plays: 1, correct: 7, wrong: 3, highScore: 70 },
+                        game2: { plays: 1, correct: 5, wrong: 3, highScore: 50 },
+                        game3: { plays: 1, correct: 3, wrong: 2, highScore: 30 },
+                        game4: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+                    }
+                },
+                {
+                    id: 103,
+                    name: '王小强',
+                    class: '二(2)班',
+                    plays: 2, correct: 5, wrong: 10, highScore: 40, badges: ['badge_1'], history: [],
+                    gameStats: {
+                        game1: { plays: 1, correct: 3, wrong: 7, highScore: 30 },
+                        game2: { plays: 1, correct: 2, wrong: 3, highScore: 20 },
+                        game3: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game4: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+                    }
+                },
+                {
+                    id: 104,
+                    name: '赵萌萌',
+                    class: '二(2)班',
+                    plays: 0, correct: 0, wrong: 0, highScore: 0, badges: [], history: [],
+                    gameStats: {
+                        game1: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game2: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game3: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game4: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+                    }
+                }
+            ];
+        }
+
+        function loadStorageData() {
+            const storedAll = localStorage.getItem('timeKingdom_allStudents');
+            if (storedAll) {
+                try {
+                    allStudentsData = JSON.parse(storedAll);
+                    if (!allStudentsData || allStudentsData.length === 0) {
+                        allStudentsData = getMockStudentsData();
+                        saveAllStudentsToStorage();
+                    }
+                } catch(e) {
+                    allStudentsData = getMockStudentsData();
+                    saveAllStudentsToStorage();
+                }
+            } else {
+                allStudentsData = getMockStudentsData();
+                saveAllStudentsToStorage();
+            }
+
+            const storedCurrent = localStorage.getItem('timeKingdom_currentUser');
+            if (storedCurrent) {
+                try {
+                    currentUser = JSON.parse(storedCurrent);
+                    ensureStatsStructure(currentUser);
+                    updateHeaderInfo();
+                } catch(e) {
+                    openRoleSelectModal();
+                    return;
+                }
+            }
+            
+            if (!currentUser.name) {
+                openRoleSelectModal();
+            } else {
+                showView('homeView');
+            }
+        }
+
+        function openRoleSelectModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('teacherAuthModal').style.display = 'none';
+            document.getElementById('roleSelectModal').style.display = 'flex';
+        }
+
+        function selectRole(role) {
+            playSound('click');
+            document.getElementById('roleSelectModal').style.display = 'none';
+            if (role === 'student') {
+                document.getElementById('loginModal').style.display = 'flex';
+            } else if (role === 'teacher') {
+                document.getElementById('teacherAuthModal').style.display = 'flex';
+            }
+        }
+
+        function ensureStatsStructure(userObj) {
+            if (!userObj.gameStats) userObj.gameStats = {};
+            if (!userObj.history) userObj.history = [];
+            const keys = ['game1', 'game2', 'game3', 'game4', 'easy', 'medium', 'hard'];
+            keys.forEach(k => {
+                if (!userObj.gameStats[k]) {
+                    userObj.gameStats[k] = { plays: 0, correct: 0, wrong: 0, highScore: 0 };
+                }
+            });
+        }
+
+        function saveAllStudentsToStorage() {
+            localStorage.setItem('timeKingdom_allStudents', JSON.stringify(allStudentsData));
+        }
+
+        function saveCurrentUserToStorage() {
+            localStorage.setItem('timeKingdom_currentUser', JSON.stringify(currentUser));
+            const idx = allStudentsData.findIndex(s => s.id === currentUser.id || (s.name === currentUser.name && s.class === currentUser.class));
+            if (idx >= 0) {
+                allStudentsData[idx] = currentUser;
+            } else {
+                allStudentsData.push(currentUser);
+            }
+            saveAllStudentsToStorage();
+            updateHeaderInfo();
+        }
+
+        function saveStudentLogin() {
+            const name = document.getElementById('studentNameInput').value.trim();
+            const cls = document.getElementById('studentClassInput').value.trim() || '二年级';
+
+            if (!name) { showToast('请输入姓名！'); return; }
+
+            const existing = allStudentsData.find(s => s.name === name && s.class === cls);
+            if (existing) {
+                currentUser = existing;
+                ensureStatsStructure(currentUser);
+            } else {
+                currentUser = { 
+                    id: Date.now(), 
+                    name, 
+                    class: cls, 
+                    plays: 0, 
+                    correct: 0, 
+                    wrong: 0, 
+                    highScore: 0, 
+                    badges: [],
+                    history: [],
+                    gameStats: {
+                        game1: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game2: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game3: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        game4: { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        easy:  { plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        medium:{ plays: 0, correct: 0, wrong: 0, highScore: 0 },
+                        hard:  { plays: 0, correct: 0, wrong: 0, highScore: 0 }
+                    }
+                };
+            }
+
+            document.getElementById('loginModal').style.display = 'none';
+            saveCurrentUserToStorage();
+            switchToPortal('student');
+            showToast(`欢迎你，${currentUser.name} 同学！`);
+        }
+
+        function updateHeaderInfo() {
+            document.getElementById('headerStudentInfo').innerText = `${currentUser.name || '未登录'} (${currentUser.class || '-'})`;
+        }
+
+        function switchToPortal(portalType) {
+            playSound('click');
+            const studentTab = document.getElementById('topTabStudent');
+            const teacherTab = document.getElementById('topTabTeacher');
+
+            if (portalType === 'student') {
+                studentTab.classList.add('active');
+                teacherTab.classList.remove('active');
+                document.getElementById('studentAppHeader').style.display = 'flex';
+                if (!currentUser.name) {
+                    openRoleSelectModal();
+                } else {
+                    showView('homeView');
+                }
+            } else {
+                if (!isTeacherAuthenticated) {
+                    document.getElementById('teacherAuthModal').style.display = 'flex';
+                } else {
+                    activateTeacherPortal();
+                }
+            }
+        }
+
+        function closeTeacherAuthModal() { document.getElementById('teacherAuthModal').style.display = 'none'; }
+
+        function verifyTeacherPwd() {
+            const pwd = document.getElementById('teacherPwdInput').value;
+            if (pwd === '1234' || pwd === '') {
+                isTeacherAuthenticated = true;
+                closeTeacherAuthModal();
+                activateTeacherPortal();
+                showToast('已进入教师管理后台！');
+            } else {
+                showToast('密码错误，请重新输入');
+            }
+        }
+
+        function activateTeacherPortal() {
+            document.getElementById('topTabTeacher').classList.add('active');
+            document.getElementById('topTabStudent').classList.remove('active');
+            document.getElementById('studentAppHeader').style.display = 'none';
+            showView('teacherPortalView');
+            refreshTeacherDashboardData();
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            if (viewId === 'reportView') renderStudentReport();
+            if (viewId === 'badgeView') renderBadges();
+            if (viewId === 'certView') renderCertificateData();
+            if (viewId === 'learnView') switchLesson(1);
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('btnAudioToggle').innerText = audioEnabled ? '🔊' : '🔇';
+            showToast(audioEnabled ? '音效已开启' : '音效已关闭');
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.frequency.setValueAtTime(450, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    osc.start(); osc.stop(ctx.currentTime + 0.05);
+                } else if (type === 'correct') {
+                    [523.25, 659.25, 783.99].forEach((f, i) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.08);
+                        g.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.2);
+                        o.connect(g); g.connect(ctx.destination);
+                        o.start(ctx.currentTime + i * 0.08);
+                        o.stop(ctx.currentTime + i * 0.08 + 0.22);
+                    });
+                } else if (type === 'wrong') {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(160, ctx.currentTime);
+                    g.gain.setValueAtTime(0.15, ctx.currentTime);
+                    o.connect(g); g.connect(ctx.destination);
+                    o.start(ctx.currentTime); o.stop(ctx.currentTime + 0.25);
+                }
+            } catch(e) {}
+        }
+
+        function speakText(text) {
+            if (!audioEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            let spokenText = text
+                .replace(/两时/g, '二时')
+                .replace(/2:00/g, '2点0分')
+                .replace(/2时/g, '二时');
+
+            const u = new SpeechSynthesisUtterance(spokenText);
+            u.lang = 'zh-CN'; 
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastModal');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2200);
+        }
+
+        function createClockSVG(hour, minute, idPrefix = 'clock', clickableTicks = false, interactivePointers = false) {
+            const hAngle = ((hour % 12) + minute / 60) * 30;
+            const mAngle = minute * 6;
+
+            let ticksSvg = '';
+            for (let i = 0; i < 60; i++) {
+                const angle = i * 6 * Math.PI / 180;
+                const isHourTick = i % 5 === 0;
+                const r1 = isHourTick ? 116 : 123;
+                const r2 = 130;
+                const x1 = 150 + r1 * Math.sin(angle);
+                const y1 = 150 - r1 * Math.cos(angle);
+                const x2 = 150 + r2 * Math.sin(angle);
+                const y2 = 150 - r2 * Math.cos(angle);
+
+                const clickHandler = clickableTicks ? `onclick="selectLesson1Scale(${i}, ${i/5})"` : '';
+                const clickClass = clickableTicks ? 'tick-clickable' : '';
+
+                ticksSvg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" 
+                                  stroke="${isHourTick ? '#2D3436' : '#95A5A6'}" 
+                                  stroke-width="${isHourTick ? 4 : 2}" 
+                                  stroke-linecap="round" 
+                                  class="${clickClass}" 
+                                  ${clickHandler} />`;
+            }
+
+            let numbersSvg = '';
+            for (let h = 1; h <= 12; h++) {
+                const angle = h * 30 * Math.PI / 180;
+                const x = 150 + 96 * Math.sin(angle);
+                const y = 150 - 96 * Math.cos(angle) + 7;
+                const clickHandler = clickableTicks ? `onclick="selectLesson1Scale(${h*5 % 60}, ${h})"` : '';
+                const clickClass = clickableTicks ? 'number-clickable' : '';
+
+                numbersSvg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="900" fill="#2D3436" class="${clickClass}" ${clickHandler}>${h}</text>`;
+            }
+
+            const hourHandClass = interactivePointers ? 'hand-interactive' : '';
+            const minHandClass = interactivePointers ? 'hand-interactive' : '';
+
+            return `
+                <svg class="clock-svg" viewBox="0 0 300 300" id="${idPrefix}_svg">
+                    <circle cx="150" cy="150" r="142" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="10"/>
+                    <circle cx="150" cy="150" r="132" fill="none" stroke="#A29BFE" stroke-width="2" stroke-dasharray="6,6"/>
+                    <g>${ticksSvg}</g>
+                    <g>${numbersSvg}</g>
+
+                    <line id="${idPrefix}_hourHand" class="${hourHandClass}" x1="150" y1="150" 
+                          x2="${150 + 56 * Math.sin(hAngle * Math.PI / 180)}" 
+                          y2="${150 - 56 * Math.cos(hAngle * Math.PI / 180)}" 
+                          stroke="#2D3436" stroke-width="10" stroke-linecap="round"/>
+
+                    <line id="${idPrefix}_minuteHand" class="${minHandClass}" x1="150" y1="150" 
+                          x2="${150 + 84 * Math.sin(mAngle * Math.PI / 180)}" 
+                          y2="${150 - 84 * Math.cos(mAngle * Math.PI / 180)}" 
+                          stroke="#FF7675" stroke-width="6" stroke-linecap="round"/>
+
+                    <circle cx="150" cy="150" r="9" fill="#FF7675" stroke="#FFFFFF" stroke-width="3"/>
+                </svg>
+            `;
+        }
+
+        function attachDualClockDragListener(containerId, initialH, initialM, onChangeCallback) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            interactiveDraggedTime = { h: initialH, m: initialM };
+            container.innerHTML = createClockSVG(initialH, initialM, containerId, false, true);
+
+            let activeHand = null;
+
+            const updateClockFromEvent = (e) => {
+                if (!activeHand) return;
+
+                const rect = container.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                let deg = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI) + 90;
+                if (deg < 0) deg += 360;
+
+                if (activeHand === 'minute') {
+                    let minutes = Math.round(deg / 6) % 60;
+                    interactiveDraggedTime.m = minutes;
+                } else if (activeHand === 'hour') {
+                    let hourFraction = deg / 30;
+                    let hourVal = Math.floor(hourFraction);
+                    if (hourVal === 0) hourVal = 12;
+                    interactiveDraggedTime.h = hourVal;
+                }
+
+                container.innerHTML = createClockSVG(interactiveDraggedTime.h, interactiveDraggedTime.m, containerId, false, true);
+
+                if (onChangeCallback) onChangeCallback(interactiveDraggedTime.h, interactiveDraggedTime.m);
+            };
+
+            const checkPointerDistance = (e) => {
+                const rect = container.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                const dist = Math.hypot(clientX - cx, clientY - cy);
+                if (dist > 75) activeHand = 'minute';
+                else activeHand = 'hour';
+            };
+
+            container.onmousedown = (e) => { checkPointerDistance(e); updateClockFromEvent(e); };
+            window.onmousemove = (e) => { updateClockFromEvent(e); };
+            window.onmouseup = () => { activeHand = null; };
+
+            container.ontouchstart = (e) => { checkPointerDistance(e); updateClockFromEvent(e); };
+            window.ontouchmove = (e) => { updateClockFromEvent(e); };
+            window.ontouchend = () => { activeHand = null; };
+        }
+
+        function switchLesson(lessonNum) {
+            playSound('click');
+            document.querySelectorAll('.lesson-content').forEach(el => el.style.display = 'none');
+            document.getElementById(`lesson${lessonNum}`).style.display = 'block';
+
+            if (lessonNum === 1) {
+                document.getElementById('clockLesson1').innerHTML = createClockSVG(2, 0, 'lesson1', true, false);
+            } else if (lessonNum === 2) {
+                attachDualClockDragListener('clockLesson2', 3, 7, (h, m) => {
+                    document.getElementById('lesson2Digital').innerText = `${formatDigitalTime(h, m)}`;
+                    document.getElementById('lesson2Text').innerText = `${formatReadoutTime(h, m)}`;
+                });
+                document.getElementById('lesson2Digital').innerText = `3:07`;
+                document.getElementById('lesson2Text').innerText = `3时7分`;
+            }
+        }
+
+        function selectLesson1Scale(min, hourNumber) {
+            playSound('click');
+            document.getElementById('clockLesson1').innerHTML = createClockSVG(2, min, 'lesson1', true, false);
+
+            let textDesc = min === 0 ? '60分钟（整时）' : `${min}分钟`;
+            if (min === 15) textDesc += '（1刻）';
+            else if (min === 30) textDesc += '（半小时）';
+            else if (min === 45) textDesc += '（3刻）';
+
+            document.getElementById('lesson1Speech').innerText = `💬 ${textDesc}`;
+            speakText(textDesc);
+        }
+
+        function speakCurrentLessonTime() {
+            speakText(document.getElementById('lesson2Text').innerText);
+        }
+
+        function convertCustomTime() {
+            let h = parseInt(document.getElementById('customHourInput').value) || 3;
+            let m = parseInt(document.getElementById('customMinInput').value) || 0;
+            if (h < 1) h = 1; if (h > 12) h = 12;
+            if (m < 0) m = 0; if (m > 59) m = 59;
+
+            const digitalStr = formatDigitalTime(h, m);
+            const readoutStr = formatReadoutTime(h, m);
+
+            document.getElementById('customDigitalDisplay').innerText = digitalStr;
+            document.getElementById('customTextDisplay').innerText = readoutStr;
+        }
+
+        function speakCustomTime() {
+            speakText(document.getElementById('customTextDisplay').innerText);
+        }
+
+        function startGame(type) {
+            playSound('click');
+            currentGame = type;
+            gameScore = 0;
+            gameCurrentStep = 1;
+            totalSteps = (type === 3) ? 99 : 10;
+            currentModeType = 'game';
+
+            showView('gamePlayView');
+            document.getElementById('gameTitle').innerText = type === 3 ? '游戏 3：谁最快 (60s)' : `游戏 ${type}`;
+            document.getElementById('gameTimerContainer').style.display = type === 3 ? 'inline' : 'none';
+
+            if (type === 3) {
+                timeLeft = 60;
+                startTimer();
+            }
+
+            renderGameStep();
+        }
+
+        function startChallenge(level) {
+            playSound('click');
+            currentModeType = 'challenge';
+            currentChallengeLevel = level;
+            gameScore = 0;
+            gameCurrentStep = 1;
+            totalSteps = 15;
+
+            showView('gamePlayView');
+            document.getElementById('gameTitle').innerText = `🏆 挑战赛 (${level.toUpperCase()})`;
+            document.getElementById('gameTimerContainer').style.display = 'none';
+
+            renderGameStep();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('gameTimer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishGameRun();
+                }
+            }, 1000);
+        }
+
+        function getRandomTime(mode = 'medium') {
+            let h = Math.floor(Math.random() * 12) + 1;
+            let m = 0;
+            if (mode === 'easy') m = Math.random() < 0.5 ? 0 : 30;
+            else if (mode === 'medium') m = Math.floor(Math.random() * 12) * 5;
+            else m = Math.floor(Math.random() * 60);
+            return { h, m };
+        }
+
+        let targetGameTime = { h: 2, m: 30 };
+
+        function renderGameStep() {
+            document.getElementById('gameScore').innerText = gameScore;
+            document.getElementById('gameProgress').innerText = (currentGame === 3) ? `${gameCurrentStep} 题` : `${gameCurrentStep}/${totalSteps}`;
+
+            const body = document.getElementById('gameBody');
+            body.innerHTML = '';
+
+            const timeObj = getRandomTime(currentModeType === 'challenge' ? currentChallengeLevel : 'medium');
+            targetGameTime = timeObj;
+
+            const formattedDigital = formatDigitalTime(timeObj.h, timeObj.m);
+            const formattedText = formatReadoutTime(timeObj.h, timeObj.m);
+
+            let correctAns = (currentGame === 4) ? formattedText : formattedDigital;
+            let options = [correctAns];
+
+            while (options.length < 4) {
+                let dummy = getRandomTime(currentModeType === 'challenge' ? currentChallengeLevel : 'medium');
+                let dummyStr = (currentGame === 4) 
+                    ? formatReadoutTime(dummy.h, dummy.m)
+                    : formatDigitalTime(dummy.h, dummy.m);
+                if (!options.includes(dummyStr)) options.push(dummyStr);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            if (currentGame === 1 || currentGame === 3 || currentModeType === 'challenge') {
+                body.innerHTML = `
+                    <div class="mb-3">${createClockSVG(timeObj.h, timeObj.m, 'gameClock')}</div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-2">请问表盘显示的正确时刻是？</h3>
+                    <div class="option-grid">
+                        ${options.map((opt, i) => `
+                            <div class="option-card opt-color-${i}" onclick="checkAnswer('${opt}', '${correctAns}')">${opt}</div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 2) {
+                body.innerHTML = `
+                    <div class="bg-amber-100 p-3 px-6 rounded-2xl mb-3 font-black text-xl text-amber-800">
+                        请转动指针拨出目标时刻: ${formattedDigital} (${formattedText})
+                    </div>
+                    <div id="gameClockInteractive" class="clock-container mb-4"></div>
+                    <button class="btn-main btn-green" onclick="checkInteractiveClockAnswer(${timeObj.h}, ${timeObj.m})">提交我的答案 🎯</button>
+                `;
+                attachDualClockDragListener('gameClockInteractive', 12, 0);
+            } else if (currentGame === 4) {
+                body.innerHTML = `
+                    <div class="text-2xl font-black text-indigo-700 mb-3 bg-indigo-50 p-3 px-6 rounded-2xl border-2 border-indigo-200">
+                        ${formattedDigital}
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-2">请选择对应的时刻表达：</h3>
+                    <div class="option-grid">
+                        ${options.map((opt, i) => `
+                            <div class="option-card opt-color-${i}" onclick="checkAnswer('${opt}', '${correctAns}')">${opt}</div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function updateModeStat(isCorrect, scoreDelta) {
+            let key = currentModeType === 'game' ? `game${currentGame}` : currentChallengeLevel;
+            ensureStatsStructure(currentUser);
+            let stat = currentUser.gameStats[key];
+
+            stat.plays++;
+            if (isCorrect) stat.correct++;
+            else stat.wrong++;
+
+            if (scoreDelta > stat.highScore) stat.highScore = scoreDelta;
+        }
+
+        function checkAnswer(selected, correct) {
+            let isCorr = (selected === correct);
+            if (isCorr) {
+                playSound('correct');
+                gameScore += 10;
+                currentUser.correct++;
+                updateModeStat(true, gameScore);
+                spawnConfetti();
+                showToast('🎉 答对了，太棒了！');
+            } else {
+                playSound('wrong');
+                currentUser.wrong++;
+                updateModeStat(false, gameScore);
+                showToast(`❌ 答错了，正确答案是 ${correct}`);
+            }
+            nextGameStep();
+        }
+
+        function checkInteractiveClockAnswer(targetH, targetM) {
+            let hMatch = (interactiveDraggedTime.h === targetH || (targetH === 12 && interactiveDraggedTime.h === 12));
+            let mMatch = Math.abs(interactiveDraggedTime.m - targetM) <= 3;
+
+            let isCorr = hMatch && mMatch;
+            if (isCorr) {
+                playSound('correct');
+                gameScore += 10;
+                currentUser.correct++;
+                updateModeStat(true, gameScore);
+                spawnConfetti();
+                showToast('🎉 拨得非常精准！');
+            } else {
+                playSound('wrong');
+                currentUser.wrong++;
+                updateModeStat(false, gameScore);
+                showToast(`❌ 时针或分针还不精准哦！目标是 ${formatReadoutTime(targetH, targetM)}`);
+            }
+            nextGameStep();
+        }
+
+        function nextGameStep() {
+            gameCurrentStep++;
+            if (currentGame !== 3 && gameCurrentStep > totalSteps) {
+                finishGameRun();
+            } else {
+                setTimeout(renderGameStep, 600);
+            }
+        }
+
+        function finishGameRun() {
+            clearInterval(timerInterval);
+            currentUser.plays++;
+            if (gameScore > currentUser.highScore) currentUser.highScore = gameScore;
+
+            let currentModuleKey = currentModeType === 'game' ? `game${currentGame}` : currentChallengeLevel;
+            currentUser.history.push({
+                id: Date.now(),
+                timestamp: Date.now(),
+                module: currentModuleKey,
+                score: gameScore,
+                correct: gameScore / 10,
+                wrong: Math.max(0, totalSteps - (gameScore / 10))
+            });
+
+            saveCurrentUserToStorage();
+            showToast(`🏁 练习完成！本次得分：${gameScore}`);
+            showView('reportView');
+        }
+
+        function exitGame() {
+            clearInterval(timerInterval);
+            showView('homeView');
+        }
+
+        function renderStudentReport() {
+            document.getElementById('rptName').innerText = currentUser.name || '未登录';
+            document.getElementById('rptClass').innerText = currentUser.class || '-';
+            document.getElementById('rptCount').innerText = currentUser.plays;
+            document.getElementById('rptCorrect').innerText = currentUser.correct;
+            document.getElementById('rptWrong').innerText = currentUser.wrong;
+
+            const total = currentUser.correct + currentUser.wrong;
+            const acc = total > 0 ? Math.round((currentUser.correct / total) * 100) : 0;
+            document.getElementById('rptAccuracy').innerText = `${acc}%`;
+
+            renderPieChart(currentUser.correct, currentUser.wrong);
+            renderDetailedModeReportTable();
+        }
+
+        function renderDetailedModeReportTable() {
+            const tbody = document.getElementById('detailedReportTableBody');
+            if (!tbody) return;
+
+            ensureStatsStructure(currentUser);
+            const modes = [
+                { key: 'game1', name: '游戏 1：时间配对' },
+                { key: 'game2', name: '游戏 2：我来拨时钟' },
+                { key: 'game3', name: '游戏 3：谁最快 (60s)' },
+                { key: 'game4', name: '游戏 4：转换大师' },
+                { key: 'easy',  name: '挑战赛：简单难度' },
+                { key: 'medium',name: '挑战赛：普通难度' },
+                { key: 'hard',  name: '挑战赛：困难难度' }
+            ];
+
+            tbody.innerHTML = modes.map(m => {
+                const stat = currentUser.gameStats[m.key];
+                const mTotal = stat.correct + stat.wrong;
+                const mAcc = mTotal > 0 ? Math.round((stat.correct / mTotal) * 100) : 0;
+
+                return `
+                    <tr>
+                        <td class="font-bold text-gray-800">${m.name}</td>
+                        <td>${stat.plays} 次</td>
+                        <td class="font-black text-amber-600">${stat.highScore} 分</td>
+                        <td class="text-emerald-600 font-bold">${stat.correct}</td>
+                        <td class="text-rose-500 font-bold">${stat.wrong}</td>
+                        <td class="font-bold text-indigo-600">${mAcc}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderPieChart(correct, wrong) {
+            const canvas = document.getElementById('pieChartCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const total = correct + wrong;
+            ctx.clearRect(0, 0, 180, 180);
+
+            if (total === 0) {
+                ctx.fillStyle = '#DFE6E9';
+                ctx.beginPath(); ctx.arc(90, 90, 70, 0, Math.PI * 2); ctx.fill();
+                return;
+            }
+
+            const correctAngle = (correct / total) * Math.PI * 2;
+            ctx.fillStyle = '#00B894';
+            ctx.beginPath(); ctx.moveTo(90, 90); ctx.arc(90, 90, 70, 0, correctAngle); ctx.fill();
+
+            ctx.fillStyle = '#FF7675';
+            ctx.beginPath(); ctx.moveTo(90, 90); ctx.arc(90, 90, 70, correctAngle, Math.PI * 2); ctx.fill();
+        }
+
+        function renderBadges() {
+            const badges = [
+                { id: 'badge_1', title: '算术萌芽', icon: '🐣', target: 1, desc: '累计答对 1 道题目' },
+                { id: 'badge_10', title: '拨时达人', icon: '⏱️', target: 10, desc: '累计答对 10 道题目' },
+                { id: 'badge_30', title: '极速先锋', icon: '⚡', target: 30, desc: '累计答对 30 道题目' },
+                { id: 'badge_60', title: '时空守护者', icon: '👑', target: 60, desc: '累计答对 60 道题目' },
+                { id: 'badge_100', title: '传奇百胜勋章', icon: '🏆', target: 100, desc: '累计答对 100 道题目' }
+            ];
+
+            const totalCorrect = currentUser.correct || 0;
+            const pct = Math.min(100, Math.round((totalCorrect / 100) * 100));
+
+            document.getElementById('badgeProgressText').innerText = `${totalCorrect} / 100 道`;
+            document.getElementById('badgeProgressBar').style.width = `${pct}%`;
+
+            const container = document.getElementById('badgeContainer');
+            container.innerHTML = badges.map(b => {
+                const unlocked = totalCorrect >= b.target;
+                return `
+                    <div class="badge-item ${unlocked ? 'unlocked' : ''}">
+                        <span class="badge-icon">${b.icon}</span>
+                        <h4 class="font-bold text-gray-800 text-sm mt-1">${b.title}</h4>
+                        <p class="text-xs text-gray-500 mt-1">${b.desc}</p>
+                        <div class="text-xs font-black mt-2 ${unlocked ? 'text-amber-600' : 'text-gray-400'}">
+                            ${unlocked ? '✅ 已解锁' : `未达成 (${totalCorrect}/${b.target})`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showCertificateView() {
+            showView('certView');
+        }
+
+        function renderCertificateData() {
+            document.getElementById('certStudentName').innerText = currentUser.name || '未登录';
+            document.getElementById('certStudentClass').innerText = currentUser.class || '二年级';
+            document.getElementById('certDate').innerText = new Date().toISOString().split('T')[0];
+        }
+
+        function switchTeacherPortalTab(tabKey) {
+            playSound('click');
+            document.querySelectorAll('.teacher-tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                el.classList.add('bg-slate-200', 'text-slate-700');
+            });
+
+            if (tabKey === 'wholeClass') {
+                document.getElementById('teacherTabWholeClass').style.display = 'block';
+                document.getElementById('tabBtnWholeClass').classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                document.getElementById('tabBtnWholeClass').classList.remove('bg-slate-200', 'text-slate-700');
+            } else if (tabKey === 'studentAnalytics') {
+                document.getElementById('teacherTabStudentAnalytics').style.display = 'block';
+                document.getElementById('tabBtnStudentAnalytics').classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                document.getElementById('tabBtnStudentAnalytics').classList.remove('bg-slate-200', 'text-slate-700');
+                populateStudentAnalyticsDropdown();
+                renderStudentIndividualDiagnosis();
+            } else if (tabKey === 'gradebook') {
+                document.getElementById('teacherTabGradebook').style.display = 'block';
+                document.getElementById('tabBtnGradebook').classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                document.getElementById('tabBtnGradebook').classList.remove('bg-slate-200', 'text-slate-700');
+                renderTeacherGradebook();
+            }
+        }
+
+        function applyTeacherFilters() {
+            refreshTeacherDashboardData();
+        }
+
+        function populateClassFilterDropdown() {
+            const select = document.getElementById('teacherClassFilter');
+            if (!select) return;
+
+            const currentVal = select.value;
+            const classes = Array.from(new Set(allStudentsData.map(s => s.class))).filter(Boolean);
+
+            let optionsHtml = '<option value="ALL">全部班级 (All)</option>';
+            classes.forEach(c => {
+                optionsHtml += `<option value="${c}" ${c === currentVal ? 'selected' : ''}>${c}</option>`;
+            });
+
+            select.innerHTML = optionsHtml;
+        }
+
+        function refreshTeacherDashboardData() {
+            populateClassFilterDropdown();
+
+            const classFilter = document.getElementById('teacherClassFilter').value;
+            const moduleFilter = document.getElementById('teacherModuleFilter').value;
+
+            let filteredStudents = allStudentsData.filter(s => {
+                if (classFilter !== 'ALL' && s.class !== classFilter) return false;
+                return true;
+            });
+
+            let totalRuns = 0;
+            let totalCorrect = 0;
+            let totalWrong = 0;
+            let highAchieversCount = 0;
+            let warningStudentsCount = 0;
+
+            const moduleStatsSummary = {
+                game1: { corr: 0, wrg: 0 }, game2: { corr: 0, wrg: 0 }, game3: { corr: 0, wrg: 0 }, game4: { corr: 0, wrg: 0 },
+                easy: { corr: 0, wrg: 0 }, medium: { corr: 0, wrg: 0 }, hard: { corr: 0, wrg: 0 }
+            };
+
+            filteredStudents.forEach(s => {
+                ensureStatsStructure(s);
+                let stCorr = 0;
+                let stTotal = 0;
+
+                Object.keys(moduleStatsSummary).forEach(mKey => {
+                    if (moduleFilter === 'ALL' || moduleFilter === mKey) {
+                        const mStat = s.gameStats[mKey];
+                        moduleStatsSummary[mKey].corr += mStat.correct;
+                        moduleStatsSummary[mKey].wrg += mStat.wrong;
+                        totalRuns += mStat.plays;
+                        totalCorrect += mStat.correct;
+                        totalWrong += mStat.wrong;
+
+                        stCorr += mStat.correct;
+                        stTotal += (mStat.correct + mStat.wrong);
+                    }
+                });
+
+                const stAcc = stTotal > 0 ? (stCorr / stTotal) : 0;
+                if (stTotal > 0 && stAcc >= 0.8) highAchieversCount++;
+                if (stTotal === 0 || stAcc < 0.6) warningStudentsCount++;
+            });
+
+            const grandTotal = totalCorrect + totalWrong;
+            const avgAcc = grandTotal > 0 ? Math.round((totalCorrect / grandTotal) * 100) : 0;
+            const activeStudentsCount = filteredStudents.length;
+            const excellenceRate = activeStudentsCount > 0 ? Math.round((highAchieversCount / activeStudentsCount) * 100) : 0;
+
+            document.getElementById('kpiAvgAccuracy').innerText = `${avgAcc}%`;
+            document.getElementById('kpiTotalRuns').innerText = totalRuns;
+            document.getElementById('kpiExcellenceRate').innerText = `${excellenceRate}%`;
+            document.getElementById('kpiWarningCount').innerText = warningStudentsCount;
+
+            renderClassTopicChart(moduleStatsSummary);
+
+            const warningContainer = document.getElementById('teacherWarningList');
+            if (warningContainer) {
+                let warningHtml = '';
+                const weakStudents = filteredStudents.filter(s => {
+                    const tot = s.correct + s.wrong;
+                    return tot === 0 || (tot > 0 && (s.correct / tot) < 0.6);
+                });
+
+                if (weakStudents.length === 0) {
+                    warningHtml = `<div class="p-3 bg-emerald-50 text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200">🎉 太棒了！当前班级暂无需要特别预警的薄弱学生。</div>`;
+                } else {
+                    weakStudents.forEach(ws => {
+                        const tot = ws.correct + ws.wrong;
+                        const acc = tot > 0 ? Math.round((ws.correct / tot) * 100) : 0;
+                        warningHtml += `
+                            <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl flex justify-between items-center text-xs sm:text-sm">
+                                <div>
+                                    <span class="font-black text-rose-700">${ws.name} (${ws.class})</span>
+                                    <span class="text-gray-600 ml-2 font-medium">答题总数: ${tot}题</span>
+                                </div>
+                                <div class="font-black text-rose-600 bg-white px-2.5 py-1 rounded-lg border border-rose-200">
+                                    正确率: ${acc}% ${tot === 0 ? '(未做题)' : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                warningContainer.innerHTML = warningHtml;
+            }
+        }
+
+        function renderClassTopicChart(summaryObj) {
+            const canvas = document.getElementById('classTopicChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, 380, 220);
+
+            const labels = ['游戏1', '游戏2', '游戏3', '游戏4', '简单', '普通', '困难'];
+            const keys = ['game1', 'game2', 'game3', 'game4', 'easy', 'medium', 'hard'];
+
+            const accuracies = keys.map(k => {
+                const tot = summaryObj[k].corr + summaryObj[k].wrg;
+                return tot > 0 ? Math.round((summaryObj[k].corr / tot) * 100) : 0;
+            });
+
+            const barWidth = 32;
+            const gap = 18;
+            const startX = 22;
+            const maxBarHeight = 140;
+            const baseY = 180;
+
+            for (let i = 0; i < accuracies.length; i++) {
+                const acc = accuracies[i];
+                const x = startX + i * (barWidth + gap);
+                const h = (acc / 100) * maxBarHeight;
+                const y = baseY - h;
+
+                let color = '#6C5CE7';
+                if (acc >= 80) color = '#00B894';
+                else if (acc >= 60) color = '#FFE156';
+                else if (acc > 0) color = '#FF7675';
+                else color = '#DFE6E9';
+
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.roundRect(x, y, barWidth, h, [6, 6, 0, 0]);
+                ctx.fill();
+
+                ctx.fillStyle = '#2D3436';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${acc}%`, x + barWidth / 2, y - 6);
+
+                ctx.fillStyle = '#636E72';
+                ctx.font = '10px sans-serif';
+                ctx.fillText(labels[i], x + barWidth / 2, baseY + 16);
+            }
+
+            ctx.strokeStyle = '#DFE6E9';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(10, baseY);
+            ctx.lineTo(370, baseY);
+            ctx.stroke();
+        }
+
+        function populateStudentAnalyticsDropdown() {
+            const select = document.getElementById('studentSelectForAnalytics');
+            if (!select) return;
+
+            const currentVal = select.value;
+            let optionsHtml = '';
+
+            if (allStudentsData.length === 0) {
+                optionsHtml = '<option value="">暂无学生记录</option>';
+            } else {
+                allStudentsData.forEach(s => {
+                    optionsHtml += `<option value="${s.id}" ${s.id == currentVal ? 'selected' : ''}>${s.name} (${s.class})</option>`;
+                });
+            }
+
+            select.innerHTML = optionsHtml;
+        }
+
+        function renderStudentIndividualDiagnosis() {
+            const container = document.getElementById('studentAnalyticsDetail');
+            if (!container) return;
+
+            const select = document.getElementById('studentSelectForAnalytics');
+            const studentId = select ? select.value : null;
+
+            let student = allStudentsData.find(s => s.id == studentId);
+            if (!student && allStudentsData.length > 0) {
+                student = allStudentsData[0];
+            }
+
+            if (!student) {
+                container.innerHTML = `<div class="text-center p-8 text-gray-500 font-bold">暂无学生诊断数据</div>`;
+                return;
+            }
+
+            ensureStatsStructure(student);
+
+            const challenges = [
+                { key: 'game1', icon: '🧩', title: '游戏 1：时间配对', type: 'matching' },
+                { key: 'game2', icon: '🕒', title: '游戏 2：我来拨时钟', type: 'setting' },
+                { key: 'game3', icon: '⚡', title: '游戏 3：谁最快 (60s)', type: 'speed' },
+                { key: 'game4', icon: '🔀', title: '游戏 4：转换大师', type: 'conversion' },
+                { key: 'easy',  icon: '⭐', title: '简单难度挑战赛', type: 'easy_challenge' },
+                { key: 'medium',icon: '⭐⭐', title: '普通难度挑战赛', type: 'med_challenge' },
+                { key: 'hard',  icon: '⭐⭐⭐', title: '困难难度挑战赛', type: 'hard_challenge' }
+            ];
+
+            const totalAns = student.correct + student.wrong;
+            const overallAcc = totalAns > 0 ? Math.round((student.correct / totalAns) * 100) : 0;
+
+            let html = `
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-5 rounded-2xl mb-6 shadow-md flex flex-wrap justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm">🎓</span>
+                        <div>
+                            <h3 class="text-xl font-black">${student.name} 的个性化学习诊断报告</h3>
+                            <p class="text-xs text-indigo-100 font-medium mt-1">班级: ${student.class} | 学号/ID: ${student.id} | 评估模块: 7项全关卡诊断</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 text-center">
+                        <div class="bg-white/20 px-3.5 py-2 rounded-xl backdrop-blur-sm">
+                            <div class="text-xs text-indigo-100 font-bold">总刷题量</div>
+                            <div class="text-xl font-black">${totalAns} 题</div>
+                        </div>
+                        <div class="bg-white/20 px-3.5 py-2 rounded-xl backdrop-blur-sm">
+                            <div class="text-xs text-indigo-100 font-bold">综合正确率</div>
+                            <div class="text-xl font-black">${overallAcc}%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            `;
+
+            challenges.forEach(ch => {
+                const stat = student.gameStats[ch.key];
+                const chTotal = stat.correct + stat.wrong;
+                const chAcc = chTotal > 0 ? Math.round((stat.correct / chTotal) * 100) : 0;
+
+                let meterColor = 'bg-emerald-500';
+                let tagBg = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                if (chTotal === 0) {
+                    meterColor = 'bg-gray-300';
+                    tagBg = 'bg-gray-100 text-gray-600 border-gray-200';
+                } else if (chAcc < 60) {
+                    meterColor = 'bg-rose-500';
+                    tagBg = 'bg-rose-100 text-rose-800 border-rose-200';
+                } else if (chAcc < 80) {
+                    meterColor = 'bg-amber-500';
+                    tagBg = 'bg-amber-100 text-amber-800 border-amber-200';
+                }
+
+                let recommendation = getDiagnosticRecommendation(ch.type, chAcc, chTotal, stat.plays);
+
+                html += `
+                    <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">${ch.icon}</span>
+                                <h4 class="font-black text-indigo-900 text-base">${ch.title}</h4>
+                            </div>
+                            <span class="text-xs font-black px-2.5 py-1 rounded-full border ${tagBg}">
+                                ${chTotal === 0 ? '未练习' : `正确率 ${chAcc}%`}
+                            </span>
+                        </div>
+
+                        <!-- 核心数据分格 -->
+                        <div class="grid grid-cols-4 gap-2 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-3 text-xs">
+                            <div>
+                                <span class="text-gray-400 font-bold block text-[10px]">练习次数</span>
+                                <span class="font-black text-slate-700">${stat.plays} 次</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 font-bold block text-[10px]">最高得分</span>
+                                <span class="font-black text-amber-600">${stat.highScore} 分</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 font-bold block text-[10px]">答对题数</span>
+                                <span class="font-black text-emerald-600">${stat.correct}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400 font-bold block text-[10px]">答错题数</span>
+                                <span class="font-black text-rose-500">${stat.wrong}</span>
+                            </div>
+                        </div>
+
+                        <!-- 可视化正确率计量条 -->
+                        <div class="mb-3">
+                            <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                                <span>正确率仪表盘</span>
+                                <span>${chAcc}%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+                                <div class="${meterColor} h-full transition-all duration-500" style="width: ${chAcc}%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- 教学诊断与建议 -->
+                        <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200/80 text-xs">
+                            <div class="font-bold text-amber-900 mb-1 flex items-center gap-1">
+                                <span>👩‍🏫</span> <b>教学诊断与指导建议：</b>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed font-medium">
+                                ${recommendation}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function getDiagnosticRecommendation(type, accuracy, total, plays) {
+            if (total === 0 || plays === 0) {
+                return '暂无练习数据，建议引导学生开启该模块关卡进行首轮诊断评估。';
+            }
+
+            if (accuracy >= 85) {
+                switch(type) {
+                    case 'matching': return '钟面辨识度极佳，能够迅速准确将表盘图像与具体时刻相匹配。';
+                    case 'setting': return '拨针手感与时分针联动规律掌握扎实，时针位置微调极具准确度。';
+                    case 'speed': return '限时敏捷度极高，时刻识别已具备直觉化反应能力。';
+                    case 'conversion': return '电子表格式（如3:07）与文字表述（如3时7分）转换规范，掌握无死角。';
+                    case 'easy_challenge': return '整时与半时概念完全通透，基础扎实。';
+                    case 'med_challenge': return '5分跳数规律理解深入，跨刻度判断敏捷精准。';
+                    case 'hard_challenge': return '表现极优！已完全具备二年级《认识时间》核心素养，可作为班级“时间小导师”。';
+                }
+            } else if (accuracy >= 60) {
+                switch(type) {
+                    case 'matching': return '基本能够认读钟面，但在接近整点（如55分）时偶有看错时针位置的情况。';
+                    case 'setting': return '分针指向准确，但拨动时针时忽视了分针走动带动的时针偏移量。';
+                    case 'speed': return '准确率良好，但在60秒紧张倒计时下有轻微急躁失误，可多练习提升稳健度。';
+                    case 'conversion': return '大致能完成转换，但偶尔在“不足10分去零”（如3:07读成3时07分）规则上混淆。';
+                    case 'easy_challenge': return '整时掌握良好，对分针指向6（半时）的时针位置观察需再细致。';
+                    case 'med_challenge': return '5分倍数刻度顺畅，但在45分、50分等大分钟刻度时需要多思考。';
+                    case 'hard_challenge': return '综合能力较好，但在精准分钟与复杂转换交织时容易出现小漏洞。';
+                }
+            } else {
+                switch(type) {
+                    case 'matching': return '⚠️ 钟面刻度读数薄弱，建议重温第一课《认识钟面刻度》，重点学习5分单位跳数。';
+                    case 'setting': return '⚠️ 时针与分针分工混淆，建议在第二课《自由拨动指针》中观察两针转动比例。';
+                    case 'speed': return '⚠️ 限时答题失误率较高，建议先在非限时模式下建立熟练度后再挑战。';
+                    case 'conversion': return '⚠️ 电子表与文字表述规则混淆，需专项巩固第三课《规范表述准则》。';
+                    case 'easy_challenge': return '⚠️ 基础整时半时尚不稳定，建议结合实体钟表或第一课动画重新建立概念。';
+                    case 'med_challenge': return '⚠️ 5分跳数练习不足，建议结合“5的乘法口诀”配合钟面刻度强化巩固。';
+                    case 'hard_challenge': return '⚠️ 综合题目难度较大，建议退回基础关卡循序渐进练习后再试。';
+                }
+            }
+            return '建议结合基础课堂动画，多进行针对性练习。';
+        }
+
+        function renderTeacherGradebook() {
+            const tbody = document.getElementById('studentTableBody');
+            if (!tbody) return;
+
+            const classFilter = document.getElementById('teacherClassFilter').value;
+            let filtered = allStudentsData.filter(s => {
+                if (classFilter !== 'ALL' && s.class !== classFilter) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-gray-500 py-6">暂无符合条件的学生成绩记录</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => {
+                const total = s.correct + s.wrong;
+                const acc = total > 0 ? Math.round((s.correct / total) * 100) : 0;
+
+                let statusBadge = `<span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold">优秀</span>`;
+                if (total === 0) statusBadge = `<span class="bg-gray-100 text-gray-600 text-xs px-2.5 py-1 rounded-full font-bold">未做题</span>`;
+                else if (acc < 60) statusBadge = `<span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded-full font-bold">需辅导</span>`;
+                else if (acc < 80) statusBadge = `<span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold">良好</span>`;
+
+                return `
+                    <tr>
+                        <td class="font-bold text-gray-800">${s.name}</td>
+                        <td class="text-gray-600">${s.class}</td>
+                        <td class="font-bold">${s.plays} 次 (${total}题)</td>
+                        <td class="text-emerald-600 font-bold">${s.correct}</td>
+                        <td class="text-rose-500 font-bold">${s.wrong}</td>
+                        <td class="font-black text-indigo-600">${acc}%</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button onclick="openDeleteStudentConfirmModal(${s.id}, '${s.name}')" class="btn-delete-student">删除</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openDeleteStudentConfirmModal(id, name) {
+            pendingStudentToDeleteId = id;
+            document.getElementById('delTargetName').innerText = name;
+            document.getElementById('deleteStudentConfirmModal').style.display = 'flex';
+        }
+
+        function closeDeleteStudentModal() {
+            pendingStudentToDeleteId = null;
+            document.getElementById('deleteStudentConfirmModal').style.display = 'none';
+        }
+
+        function confirmDeleteStudent() {
+            if (pendingStudentToDeleteId) {
+                allStudentsData = allStudentsData.filter(s => s.id !== pendingStudentToDeleteId);
+                saveAllStudentsToStorage();
+                closeDeleteStudentModal();
+                refreshTeacherDashboardData();
+                renderTeacherGradebook();
+                populateStudentAnalyticsDropdown();
+                renderStudentIndividualDiagnosis();
+                showToast('已成功删除该学生记录');
+            }
+        }
+
+        function openResetConfirmModal() {
+            document.getElementById('resetConfirmModal').style.display = 'flex';
+        }
+
+        function closeResetConfirmModal() {
+            document.getElementById('resetConfirmModal').style.display = 'none';
+        }
+
+        function confirmResetAllData() {
+            allStudentsData = [];
+            localStorage.removeItem('timeKingdom_allStudents');
+            closeResetConfirmModal();
+            refreshTeacherDashboardData();
+            renderTeacherGradebook();
+            populateStudentAnalyticsDropdown();
+            renderStudentIndividualDiagnosis();
+            showToast('已清空成绩库！');
+        }
+
+        function exportDataCSV() {
+            if (allStudentsData.length === 0) {
+                showToast('暂无数据可导出！');
+                return;
+            }
+
+            let csvContent = "\uFEFF姓名,班级,练习次数,答对题数,答错题数,正确率\n";
+            allStudentsData.forEach(s => {
+                const total = s.correct + s.wrong;
+                const acc = total > 0 ? Math.round((s.correct / total) * 100) : 0;
+                csvContent += `"${s.name}","${s.class}",${s.plays},${s.correct},${s.wrong},"${acc}%"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `时间王国大冒险_全班成绩单_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('已导出 CSV 成绩单！');
+        }
+
+        let confettiParticles = [];
+
+        function initConfettiCanvas() {
+            const canvas = document.getElementById('fxCanvas');
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+
+        function spawnConfetti() {
+            const colors = ['#6C5CE7', '#FD79A8', '#FFE156', '#00B894', '#FF7675', '#0984E3'];
+            for (let i = 0; i < 40; i++) {
+                confettiParticles.push({
+                    x: Math.random() * window.innerWidth,
+                    y: -10,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: Math.random() * 4 + 3,
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 10,
+                    alpha: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            const canvas = document.getElementById('fxCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                    let p = confettiParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rotation += p.vRot;
+                    p.alpha -= 0.008;
+
+                    if (p.alpha <= 0 || p.y > canvas.height) {
+                        confettiParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+    </script>
+</body>
+</html>
